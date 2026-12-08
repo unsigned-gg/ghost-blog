@@ -151,9 +151,11 @@ jobs:
                   break
           ")
 
-          echo "GHOST_ADMIN_API_KEY=${ADMIN_KEY}" >> "$GITHUB_ENV"
-          echo "GHOST_CONTENT_API_KEY=${CONTENT_KEY}" >> "$GITHUB_ENV"
-          echo "GHOST_API_URL=http://localhost:2368" >> "$GITHUB_ENV"
+          {
+            echo "GHOST_ADMIN_API_KEY=${ADMIN_KEY}"
+            echo "GHOST_CONTENT_API_KEY=${CONTENT_KEY}"
+            echo "GHOST_API_URL=http://localhost:2368"
+          } >> "$GITHUB_ENV"
 
       - name: Run E2E tests
         run: npm run test:e2e
